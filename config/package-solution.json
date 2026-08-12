@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "Command Calendar",
+    "id": "27829e59-9350-47fd-9089-c2425724cf05",
+    "version": "1.1.14.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": false,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "Joseph Tarker",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Command Calendar - configurable timeline calendar over SharePoint lists"
+      },
+      "longDescription": {
+        "default": "Timeline calendar web part with admin-configurable swimlanes, SharePoint list/view data sources, column-driven filtering, value-driven CSS style classes, tie connectors between related events, and Month/Week/Table/Compact views. Deployed per site collection; all data access rides the current user's SharePoint session."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Command Calendar Feature",
+        "description": "Deploys the Command Calendar web part to the site collection",
+        "id": "f65730f2-3e1f-40a1-9cb3-47473c1dd369",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/command-calendar.sppkg"
+  }
+}

@@ -1,0 +1,657 @@
+@import '~@microsoft/sp-office-ui-fabric-core/dist/sass/SPFabricCore.scss';
+
+.commandCalendar {
+  color: "[theme:bodyText, default: #323130]";
+
+  .legend,
+  .toolbar,
+  .fiscalBar,
+  .hiddenGroupsBar,
+  .bottomLegend {
+    width: 100%;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+  }
+
+  .timelineContainer {
+    min-height: 50px;
+    width: 100%;
+
+    // exclude vis canvas from print
+    @media print {
+      display: none !important;
+    }
+  }
+
+  .calendarViews {
+    width: 100%;
+  }
+
+  .placeholder {
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed "[theme:neutralTertiary, default: #a19f9d]";
+    border-radius: 2px;
+  }
+
+  .placeholderTitle {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .loadErrors {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: "[theme:warningBackground, default: #fff4ce]";
+    border: 1px solid "[theme:warningHighlight, default: #ffb900]";
+    border-radius: 2px;
+  }
+
+  // Global tc* names are the documented admin CSS-override surface - do not rename
+  :global {
+    .tcBanner {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 1px 0;
+      line-height: 1.2;
+    }
+
+    .tcPrintFrame {
+      width: 100%;
+      border-collapse: collapse;
+
+      &,
+      > thead,
+      > tbody,
+      > tfoot,
+      > thead > tr,
+      > tbody > tr,
+      > tfoot > tr,
+      > thead > tr > td,
+      > tbody > tr > td,
+      > tfoot > tr > td {
+        display: block;
+        padding: 0;
+        border: none;
+      }
+    }
+
+    .tcToolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 0;
+      background: "[theme:white, default: #ffffff]";
+    }
+
+    .tcToolbarLogo {
+      max-height: 32px;
+      max-width: 100%;
+    }
+
+    .tcViewToggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tcViewButton,
+    .tcNavButton {
+      padding: 4px 12px;
+      border: 1px solid "[theme:neutralSecondaryAlt, default: #8a8886]";
+      background: "[theme:white, default: #ffffff]";
+      color: "[theme:neutralPrimary, default: #323130]";
+      cursor: pointer;
+      border-radius: 2px;
+      font-size: 13px;
+    }
+
+    .tcViewButtonActive {
+      background: "[theme:neutralPrimary, default: #000000]";
+      border-color: "[theme:neutralPrimary, default: #000000]";
+      color: "[theme:white, default: #ffffff]";
+    }
+
+    .tcTimelineNav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tcLegend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .tcLegendItem {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .tcLegendItem {
+      color: "[theme:neutralPrimary, default: #323130]";
+    }
+
+    .tcLegendItemHidden {
+      color: "[theme:neutralSecondary, default: #605e5c]";
+      text-decoration: line-through;
+
+      .tcLegendSwatch {
+        opacity: 0.4;
+      }
+    }
+
+    .tcLegendSwatch {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      border: 2px solid transparent;
+      border-radius: 2px;
+    }
+
+    .tcHiddenGroups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+
+    .tcHiddenGroupChip {
+      border: 1px solid "[theme:neutralSecondaryAlt, default: #8a8886]";
+      border-radius: 12px;
+      padding: 2px 10px;
+      background: "[theme:neutralLighter, default: #f3f2f1]";
+      color: "[theme:neutralPrimary, default: #323130]";
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    // Generated background items
+    .vis-item.vis-background.weekend {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .vis-item.vis-background.horizon-odd {
+      background: rgba(0, 120, 212, 0.04);
+    }
+
+    .vis-item.vis-background.horizon-current {
+      background: rgba(255, 185, 0, 0.09);
+    }
+
+    // horizon watermark (svg layer) tiles across whole band
+    .vis-item.vis-background[class*="horizon"] .vis-item-overflow,
+    .vis-item.vis-background[class*="horizon"] .vis-item-content {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tcHorizonWatermark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .tcTooltipTitle {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .tcTooltipDates {
+      font-size: 12px;
+    }
+
+    .tcCalNavLabel {
+      font-weight: 600;
+      margin-left: 8px;
+      font-size: 14px;
+    }
+
+    // Month/Week calendars
+    .tcCalDayHeaders {
+      display: flex;
+    }
+
+    .tcCalDayHeader {
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px solid "[theme:neutralLight, default: #edebe9]";
+    }
+
+    .tcCalWeekRow,
+    .tcCalWeekBody {
+      border-bottom: 1px solid "[theme:neutralLight, default: #edebe9]";
+    }
+
+    .tcCalDayCell {
+      border-right: 1px solid "[theme:neutralLight, default: #edebe9]";
+      box-sizing: border-box;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    .tcCalDayNumber {
+      font-size: 11px;
+      color: "[theme:neutralSecondary, default: #605e5c]";
+      padding: 2px 4px;
+      display: inline-block;
+    }
+
+    .tcCalDayOtherMonth {
+      background: "[theme:neutralLighterAlt, default: #faf9f8]";
+
+      .tcCalDayNumber {
+        color: "[theme:neutralSecondary, default: #605e5c]";
+      }
+    }
+
+    .tcCalDayToday {
+      background: "[theme:warningBackground, default: #fff4ce]";
+      box-shadow: inset 0 2px 0 0 "[theme:warningHighlight, default: #ffb900]";
+    }
+
+    .tcCalChip {
+      display: block;
+      box-sizing: border-box;
+      font-size: 11px;
+      line-height: 16px;
+      padding: 0 6px;
+      border: 1px solid "[theme:neutralSecondaryAlt, default: #8a8886]";
+      border-radius: 2px;
+      background: "[theme:neutralLighter, default: #f3f2f1]";
+      color: "[theme:neutralPrimary, default: #323130]";
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    // Filter panes
+    .tcFilters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tcFilter {
+      position: relative;
+      font-size: 13px;
+    }
+
+    .tcFilterSummary {
+      cursor: pointer;
+      padding: 4px 10px;
+      border: 1px solid "[theme:neutralSecondaryAlt, default: #8a8886]";
+      border-radius: 2px;
+      background: "[theme:white, default: #ffffff]";
+      list-style: none;
+      user-select: none;
+    }
+
+    .tcFilterMenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 10;
+      min-width: 200px;
+      max-width: min(320px, 90vw);
+      max-height: 320px;
+      overflow-y: auto;
+      background: "[theme:white, default: #ffffff]";
+      border: 1px solid "[theme:neutralTertiaryAlt, default: #c8c6c4]";
+      border-radius: 2px;
+      box-shadow: 0 3.2px 7.2px rgba(0, 0, 0, 0.13);
+      padding: 8px;
+    }
+
+    .tcFilterActions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+
+      button {
+        border: none;
+        background: transparent;
+        color: "[theme:themePrimary, default: #0078d4]";
+        cursor: pointer;
+        padding: 0;
+        font-size: 12px;
+      }
+    }
+
+    .tcFilterOption {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .tcFilterOptionText {
+      cursor: default;
+      user-select: none;
+    }
+
+    // Fiscal-week axis strip
+    .tcFiscalBar {
+      position: sticky;
+      z-index: 5;
+      height: 24px;
+      background: "[theme:white, default: #ffffff]";
+      border-bottom: 1px solid "[theme:neutralLight, default: #edebe9]";
+      overflow: hidden;
+    }
+
+    .vis-timeline {
+      overflow: visible;
+    }
+
+    .vis-panel.vis-top {
+      position: sticky;
+      z-index: 3;
+      background: "[theme:white, default: #ffffff]";
+      left: 0 !important;
+    }
+
+    .tcFiscalCell {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid "[theme:neutralLight, default: #edebe9]";
+      font-size: 11px;
+      line-height: 24px;
+      padding-left: 4px;
+      overflow: hidden;
+      white-space: nowrap;
+      color: "[theme:neutralSecondary, default: #605e5c]";
+    }
+
+    .tcFiscalCellW1 {
+      font-weight: 600;
+      color: "[theme:neutralPrimary, default: #323130]";
+      border-left-color: "[theme:neutralSecondaryAlt, default: #8a8886]";
+    }
+
+    // Tie connector overlays, added as children so renders behind boxes
+    .tcTieOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    // Tie Line 2 dashed
+    .tcTieLine2 {
+      stroke-dasharray: 6 4;
+    }
+
+    // Hover spotlight
+    .tcTieLine {
+      transition: stroke-opacity 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .tcTieLineActive {
+      stroke-opacity: 1;
+      stroke-width: 2.5;
+    }
+
+    .tcTieLineDim {
+      stroke-opacity: 0.12;
+    }
+
+    .tcTieChip {
+      cursor: default;
+    }
+
+    .tcTies {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tcTieChip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .tcTieSwatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    // Printing
+    @media print {
+      .tcToolbar,
+      .tcFiscalBar,
+      .tcHiddenGroups,
+      .tcHorizonControls,
+      .tcTooltip {
+        display: none !important;
+      }
+
+      .tcPrintFrame {
+        display: table;
+
+        > thead {
+          display: table-header-group;
+        }
+
+        > tbody {
+          display: table-row-group;
+        }
+
+        > tfoot {
+          display: table-footer-group;
+        }
+
+        > thead > tr,
+        > tbody > tr,
+        > tfoot > tr {
+          display: table-row;
+        }
+
+        > thead > tr > td,
+        > tbody > tr > td,
+        > tfoot > tr > td {
+          display: table-cell;
+        }
+      }
+
+      .tcTableWrap,
+      .tcCalMonth,
+      .tcCalWeek {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .tcTable thead {
+        display: table-header-group;
+
+        th {
+          position: static;
+        }
+      }
+
+      .tcPrintOnly {
+        display: block !important;
+      }
+
+      .tcTableWeek {
+        break-inside: avoid;
+      }
+
+      .tcTable tr,
+      .tcCalWeekRow,
+      .tcCalChip {
+        break-inside: avoid;
+      }
+
+      .tcTable td,
+      .tcTable th,
+      .tcTablePeriodCell,
+      .tcTableCurrentWeek,
+      .tcCalDayCell,
+      .tcCalDayToday,
+      .tcCalDayOtherMonth,
+      .tcCalChip,
+      .tcLegendSwatch,
+      .tcBanner {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+    .tcHorizonControls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+
+      select {
+        padding: 2px 4px;
+      }
+    }
+
+    .tcTableWrapScroll {
+      overflow-x: auto;
+    }
+
+    .tcTable {
+      width: 100%;
+      border-collapse: collapse;
+
+      th,
+      td {
+        border: 1px solid "[theme:neutralLight, default: #edebe9]";
+        padding: 6px 10px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 13px;
+      }
+
+      thead th {
+        position: sticky;
+        top: var(--tc-sticky-top, 0);
+        background: "[theme:neutralLighterAlt, default: #faf9f8]";
+        z-index: 1;
+      }
+    }
+
+    .tcTablePeriodCell {
+      white-space: nowrap;
+      background: "[theme:neutralLighterAlt, default: #faf9f8]";
+
+      .tcTableHorizonLabel {
+        font-weight: 600;
+      }
+
+      .tcTableFiscalLabel {
+        font-size: 12px;
+        color: "[theme:neutralSecondary, default: #605e5c]";
+      }
+    }
+
+    .tcTableCurrentWeek {
+      background: "[theme:warningBackground, default: #fff4ce]";
+    }
+
+    .tcTableDateCell {
+      white-space: nowrap;
+    }
+
+    .tcTableExtraCell {
+      font-size: 12px;
+      color: "[theme:neutralSecondary, default: #605e5c]";
+      overflow-wrap: anywhere;
+    }
+
+    .tcTableTitleCell {
+      overflow-wrap: anywhere;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+
+      &:hover {
+        background: "[theme:neutralLighter, default: #f3f2f1]";
+      }
+    }
+
+    .tcTableEmpty {
+      padding: 16px;
+      color: "[theme:neutralSecondary, default: #605e5c]";
+    }
+
+    .tcTooltip {
+      max-width: min(360px, calc(100vw - 24px));
+      background: "[theme:white, default: #ffffff]";
+      border: 1px solid "[theme:neutralTertiaryAlt, default: #c8c6c4]";
+      border-radius: 2px;
+      box-shadow: 0 3.2px 7.2px rgba(0, 0, 0, 0.13);
+      padding: 8px 10px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      z-index: 1000;
+    }
+
+    .tcPrintOnly {
+      display: none;
+    }
+
+    .tcPrintTitle {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    .tcPrintFallback {
+      padding: 16px 0;
+      font-size: 14px;
+    }
+
+    .tcSrOnly {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+}

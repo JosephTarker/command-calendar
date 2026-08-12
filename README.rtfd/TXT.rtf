@@ -1,0 +1,51 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Bold;\f1\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww34000\viewh21460\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\b\fs24 \cf0 Command Calendar
+\f1\b0 \
+\
+Command Calendar is a SharePoint (SPFx) web part that turns events from\
+your SharePoint lists into an interactive timeline calendar with\
+swimlanes, with additional Compact, Month, Week, and Table views. \
+\
+
+\f0\b What it does
+\f1\b0 \
+- Admin panel: site admins point it at any number of source lists\
+  (site > list > view > columns) and set up categories and swimlanes. A\
+  SharePoint view doubles as a server-side filter for what shows up.\
+- Renders titles from calculated HTML columns, cleaned through a strict\
+  sanitizer, alongside any other columns you declare.\
+- Zoom and drag through time, hover for details, click to open the list\
+  item, and filter on up to 8 columns.\
+- Two sticky time axes: one that rescales as you zoom\
+  (year/month/day/hour) and a US federal fiscal-week axis (FY Oct 1 -\
+  Sep 30). Both stay pinned while you scroll.\
+- Weekly bands labeled relative to this week (T-1, T+0, T+1, ...), which\
+  also drive the Table view's grouping.\
+- Styling: admin CSS overrides, a customizable description box, and up to\
+  11 "style columns" whose values become CSS classes (e.g. Status = "new"\
+  turns an event green).\
+- Tie lines: an SVG overlay connects events that share a column value;\
+  you choose which ties to draw.\
+- Security: Every request leverages the current user's\
+  SharePoint session, and all rendered HTML passes through a strict\
+  sanitizer.\
+\
+
+\f0\b Deploy at site collection
+\f1\b0 \
+Upload command-calendar.sppkg to the site collection app catalog, add the\
+app to the site, then drop the Command Calendar web part on a page.\
+\
+
+\f0\b DISCLAIMER: 
+\f1\b0 THIS CODE IS PROVIDED AS IS WITHOUT WARRANTY \
+OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY IMPLIED \
+WARRANTIES OF FITNESS FOR A PARTICULAR PURPOSE, \
+MERCHANTABILITY, OR NON-INFRINGEMENT. \
+}

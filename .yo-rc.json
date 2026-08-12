@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.14.0",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.24.0"
+    },
+    "version": "1.21.1",
+    "libraryName": "command-calendar",
+    "libraryId": "27829e59-9350-47fd-9089-c2425724cf05",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "command-calendar",
+    "solutionShortDescription": "Command Calendar timeline web part deployed to a site collection app catalog",
+    "skipFeatureDeployment": false,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
