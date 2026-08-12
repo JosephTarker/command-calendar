@@ -3,33 +3,25 @@ logs
 *.log
 npm-debug.log*
 
-# Dependency directories
+# Dependencies
 node_modules
 
-# Build generated files
+# Build output
 dist
 lib
 release
 solution
 temp
+sharepoint
 *.sppkg
 .heft
 
-# Coverage directory used by tools like istanbul
+# Coverage
 coverage
 
-# OSX
+# OS / editor
 .DS_Store
-
-# Visual Studio files
-.ntvs_analysis.dat
 .vs
-bin
-obj
 
-# Resx Generated Code
-*.resx.designer.cs
-
-# Styles Generated Code
+# Generated code
 *.scss.ts
-

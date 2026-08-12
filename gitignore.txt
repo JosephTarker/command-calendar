@@ -1,0 +1,29 @@
+cat > .gitignore << 'EOF'
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+
+# Build output
+dist
+lib
+release
+solution
+temp
+sharepoint
+*.sppkg
+.heft
+
+# Coverage
+coverage
+
+# OS / editor
+.DS_Store
+.vs
+
+# Generated code
+*.scss.ts
+EOF
