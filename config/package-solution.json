@@ -3,7 +3,7 @@
   "solution": {
     "name": "Command Calendar",
     "id": "27829e59-9350-47fd-9089-c2425724cf05",
-    "version": "1.1.14.0",
+    "version": "1.1.15.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": false,
     "isDomainIsolated": false,
